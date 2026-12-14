@@ -1,6 +1,7 @@
 # Live viewer
 
-Status: live for S2 (PvE) since 2026-10-15. Tomo's decisions are in CLAUDE.md ("Live mode").
+Status: live on all four servers, about a minute behind, PvP shown (S2 since 2026-10-15, S1, S3 and S4 since 10-30/31).
+Tomo's decisions are in CLAUDE.md ("Live mode"). The paragraphs below were written for S2; the same chain runs per server.
 
 ## What people get
 
@@ -33,9 +34,8 @@ viewer: ?live=<the VPS>/s2/current.json (or ?live=pve)
   own lines for that stretch. The viewer joins the newest contiguous run of pieces (the first whole, the rest after the
   marker) and reads it with the same reader a dropped file goes through, rebuilding as pieces arrive and keeping the
   time, camera, selection, follow and hover. After a feed outage it jumps back to the live moment if you were on it.
-- **PvP never goes out live**: the runner reads the bot's PVP_MISSIONS list out of its file (--pvp-list; the bot is
-  never imported or run) and the publisher writes nothing for a mission on it. If the list can't be read, nothing goes
-  out. Only the S2 feed exists.
+- **PvP check, off since 2026-11-02**: every unit runs with --no-pvp-check. With --pvp-list instead, the runner reads
+  the bot's PVP_MISSIONS list out of its file (the bot is never imported or run) and publishes nothing for those.
 - **Restarts are safe**: piece names come from their place in the match, so a restarted publisher rebuilds the same
   bytes under the same names. Catching up on a long match skips pieces that can't be shown (a 3 h, 610 MB recording
   catches up in about 20 s).
