@@ -23,5 +23,5 @@
   "tactical": {
     "file": "tactical.png"
   },
-  "source": "Heights: Nuclear Option game data (terrain meshes of build 27462488). Picture: Shockfront Studios' Nuclear Option Tacview Assets 0.35, copyright Shockfront Studios, used with the developers' OK. Tactical picture drawn from the heights as a stand-in"
+  "source": "Heights: Nuclear Option game data (terrain meshes of build 27462488). Picture: Shockfront Studios' Nuclear Option Tacview Assets 0.35, copyright Shockfront Studios, used with the developers' OK. Tactical picture: the game's own map screen (terrain_inland_map, client build 27462665)"
 }
