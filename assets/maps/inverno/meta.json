@@ -1,0 +1,27 @@
+{
+  "key": "inverno",
+  "mapId": "NuclearOption.Terrain_inland1",
+  "name": "Inverno Highlands",
+  "x0": -81920,
+  "x1": 81920,
+  "z0": -81920,
+  "z1": 81920,
+  "height": {
+    "file": "height.i16.gz",
+    "cols": 4097,
+    "rows": 4097,
+    "step": 40,
+    "min": -101,
+    "max": 2470,
+    "note": "int16 metres, row 0 = north (z1), col 0 = west (x0)"
+  },
+  "overview": {
+    "file": "overview.jpg",
+    "width": 4096,
+    "height": 4096
+  },
+  "tactical": {
+    "file": "tactical.png"
+  },
+  "source": "Nuclear Option game data (terrain meshes of build 27462488); pictures drawn from the heights as a stand-in"
+}

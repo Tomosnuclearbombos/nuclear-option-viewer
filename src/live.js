@@ -31,7 +31,7 @@ const MARK = new TextEncoder().encode("\n// nov-keyframe-end\n");
 const LIVE_HOST = "https://vps-26413982.vps.ovh.ca";
 export const LIVE_FEEDS = {
   pve: { url: LIVE_HOST + "/s2/current.json", name: "PvE+" },
-  pvp: { url: LIVE_HOST + "/s1/current.json", name: "PvP+" },
+  pvp: { url: LIVE_HOST + "/s3/current.json", name: "PvP+" },
   vanilla: { url: LIVE_HOST + "/s3/current.json", name: "Vanilla" },
   arena: { url: LIVE_HOST + "/s4/current.json", name: "Dogfight Arena" },
 };

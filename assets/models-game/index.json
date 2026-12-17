@@ -1,0 +1,74 @@
+{
+ "models": {
+  "CargoJet1": {
+   "file": "CargoJet1.glb",
+   "kind": "plane",
+   "tris": 310,
+   "size": {
+    "len": 51.3,
+    "wid": 73.25,
+    "hgt": 14.59
+   },
+   "source": "game",
+   "names": [
+    "C-75 Mercator"
+   ]
+  },
+  "UCAV1": {
+   "file": "UCAV1.glb",
+   "kind": "plane",
+   "tris": 94,
+   "size": {
+    "len": 9.05,
+    "wid": 2.91,
+    "hgt": 2.21
+   },
+   "source": "game",
+   "names": [
+    "Q-4D Hammerhead",
+    "UCAV1"
+   ]
+  },
+  "HLT-TBM": {
+   "file": "HLT-TBM.glb",
+   "kind": "ground",
+   "tris": 14,
+   "size": {
+    "len": 10.99,
+    "wid": 2.76,
+    "hgt": 2.26
+   },
+   "source": "game",
+   "names": [
+    "HLT TBM Launcher"
+   ]
+  },
+  "HLT-TBM-N": {
+   "file": "HLT-TBM-N.glb",
+   "kind": "ground",
+   "tris": 14,
+   "size": {
+    "len": 10.99,
+    "wid": 2.76,
+    "hgt": 2.26
+   },
+   "source": "game",
+   "names": [
+    "HLT Nuclear TBM Launcher"
+   ]
+  }
+ },
+ "aliases": {
+  "C-75 Mercator": "CargoJet1",
+  "Q-4D Hammerhead": "UCAV1",
+  "UCAV1": "UCAV1",
+  "HLT TBM Launcher": "HLT-TBM",
+  "HLT Nuclear TBM Launcher": "HLT-TBM-N"
+ },
+ "credits": {
+  "game": {
+   "title": "Nuclear Option game files",
+   "text": "Models built from the Nuclear Option game files, used with the developers' OK."
+  }
+ }
+}

@@ -12,6 +12,7 @@ import { gunzipSync } from "../../vendor/fflate/fflate.js";
 const MAPS = {
   "NuclearOption.Terrain1": "heartland",
   "NuclearOption.Terrain_naval": "ignus",
+  "NuclearOption.Terrain_inland1": "inverno",
 };
 export const MAP_STYLES = ["terrain", "tactical", "empty"];
 const MESH_STEP = 160; // metres between vertices of the far terrain mesh

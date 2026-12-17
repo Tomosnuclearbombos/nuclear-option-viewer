@@ -10,7 +10,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
 // first match wins; add "assets/models/" (built from the game files, tools/build_models.py) once that set is finished
-const SOURCES = ["assets/models-tacview/"];
+const SOURCES = ["assets/models-tacview/", "assets/models-game/"];
 
 export class ModelLibrary {
   constructor() {

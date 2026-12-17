@@ -7,6 +7,7 @@
 // (the recording's V, the scene's -z), 90 = +x.
 
 const POLL_MS = 10000;
+const OLD_MS = 180000;   // samples come every 10 s: one this long before the playback time is from an earlier match
 
 export class Atis {
   constructor(el) {
@@ -69,7 +70,7 @@ export class Atis {
     const now = start + t * 1000;
     let best = list[0];
     for (const s of list) if (s.ms <= now) best = s;
-    return best;
+    return now - best.ms > OLD_MS ? null : best;   // an old file (the weather is off on that server now)
   }
 
   show(s) {

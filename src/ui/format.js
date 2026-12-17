@@ -3,6 +3,7 @@
 const MAP_NAMES = {
   "NuclearOption.Terrain1": "HEARTLAND",
   "NuclearOption.Terrain_naval": "IGNUS ARCHIPELAGO",
+  "NuclearOption.Terrain_inland1": "INVERNO HIGHLANDS",
 };
 
 export function mapName(mapId) { return MAP_NAMES[mapId] || (mapId ? String(mapId).toUpperCase() : "UNKNOWN MAP"); }
