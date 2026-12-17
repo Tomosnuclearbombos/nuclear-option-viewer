@@ -43,8 +43,8 @@ Owner: Tomo (GitHub `Tomosnuclearbombos`). Started 2026-10-14 from a plan he app
 ## Live mode (Tomo, 2026-10-15)
 
 - **What:** people watch the match being played, from a link in each server's new mission Discord alert ("Watch it
-  live, running with a minute delay: <link>") or the start page's keys under "Part-Time Airforce Live Servers:": PVE+
-  (S2), PVP+ (S1), VANILLA (S3), DOGFIGHT ARENA (S4); short links ?live=pve, pvp, vanilla, arena.
+  live, running with a minute delay: <link>") or the start page's keys under "Part-Time Airforce Live Servers:": PVE 1
+  (S2), PVE 2 (S1, the game's own Tacview through the converter), PVP (S3), DOGFIGHT ARENA (S4) (Tomo, 12-17: "pve 1 and 2 no more"; "vanilla should be pve 2"); short links ?live=pve, pve2, pvp, arena; old ?live=pve1 and vanilla open PvE 2.
 - **Servers (as of 11-02):** all four about a minute behind (--delay 45) with PvP missions shown (--no-pvp-check): Tomo
   10-31 "if it is only a minute I think it's fine", 11-02 "Remove the block" (S2's old --pvp-list block). Units, all on
   the pinned runner ~/nov-live/pin-69ee594: nov-live-s1 and nov-live-s4 on the PvP PC (/home/container/tacview,

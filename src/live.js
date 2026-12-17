@@ -30,10 +30,12 @@ const MARK = new TextEncoder().encode("\n// nov-keyframe-end\n");
 // a live viewer for it too").
 const LIVE_HOST = "https://vps-26413982.vps.ovh.ca";
 export const LIVE_FEEDS = {
-  pve: { url: LIVE_HOST + "/s2/current.json", name: "PvE+" },
-  pvp: { url: LIVE_HOST + "/s3/current.json", name: "PvP+" },
-  pve1: { url: LIVE_HOST + "/s1/current.json", name: "PvE" },
-  vanilla: { url: LIVE_HOST + "/s3/current.json", name: "Vanilla" },
+  pve: { url: LIVE_HOST + "/s2/current.json", name: "PvE 1" },
+  pve2: { url: LIVE_HOST + "/s1/current.json", name: "PvE 2" },
+  pvp: { url: LIVE_HOST + "/s3/current.json", name: "PvP" },
+  // old saved links: pve1 and vanilla now open PvE 2 (Tomo, 12-17: "vanilla should be pve 2")
+  pve1: { url: LIVE_HOST + "/s1/current.json", name: "PvE 2" },
+  vanilla: { url: LIVE_HOST + "/s1/current.json", name: "PvE 2" },
   arena: { url: LIVE_HOST + "/s4/current.json", name: "Dogfight Arena" },
 };
 export const LIVE_PVE = LIVE_FEEDS.pve.url;
