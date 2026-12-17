@@ -34,8 +34,22 @@ export class Feed {
       if (row) this.pick(row.parentElement === this.lists.chat ? "chat" : "act", +row.dataset.i);
     });
     // scrolling a list by hand stops it following the playhead; back at the newest line, it follows again
+    // Only a scroll the viewer caused counts (wheel, touch, keys, or dragging the bar): the scroll event of a rebuilt list
+    // or of the playhead moving the list comes a frame later, when no flag is set any more, and used to switch following
+    // off (a live FEED list standing at 6:13 while the match was at 7:24).
+    this.userAt = { chat: -1e9, act: -1e9 };
+    this.pressed = false;
+    const touch = (k) => { this.userAt[k] = performance.now(); };
     for (const k of ["chat", "act"]) {
-      this.lists[k].addEventListener("scroll", () => { if (!this.scrolling) this.follow[k] = nearEnd(this.lists[k], this.cut[k] < 0 ? this.shown[k].length : this.cut[k]); });
+      const l = this.lists[k];
+      for (const ev of ["wheel", "touchstart", "touchmove", "touchend", "keydown"]) l.addEventListener(ev, () => touch(k), { passive: true });
+      l.addEventListener("pointerdown", () => { this.pressed = true; touch(k); });
+      l.addEventListener("pointermove", () => { if (this.pressed) touch(k); });
+      for (const ev of ["pointerup", "pointercancel", "pointerleave"]) l.addEventListener(ev, () => { this.pressed = false; touch(k); });
+      l.addEventListener("scroll", () => {
+        if (this.scrolling || performance.now() - this.userAt[k] > 1500) return;
+        this.follow[k] = nearEnd(l, this.cut[k] < 0 ? this.shown[k].length : this.cut[k]);
+      });
     }
     overlay.addEventListener("click", (e) => {
       const row = e.target.closest(".feed-row");

@@ -32,6 +32,7 @@ const LIVE_HOST = "https://vps-26413982.vps.ovh.ca";
 export const LIVE_FEEDS = {
   pve: { url: LIVE_HOST + "/s2/current.json", name: "PvE+" },
   pvp: { url: LIVE_HOST + "/s3/current.json", name: "PvP+" },
+  pve1: { url: LIVE_HOST + "/s1/current.json", name: "PvE" },
   vanilla: { url: LIVE_HOST + "/s3/current.json", name: "Vanilla" },
   arena: { url: LIVE_HOST + "/s4/current.json", name: "Dogfight Arena" },
 };
