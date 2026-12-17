@@ -3,11 +3,11 @@
   "CargoJet1": {
    "file": "CargoJet1.glb",
    "kind": "plane",
-   "tris": 310,
+   "tris": 306,
    "size": {
     "len": 51.3,
-    "wid": 73.25,
-    "hgt": 14.59
+    "wid": 74.99,
+    "hgt": 13.72
    },
    "source": "game",
    "names": [
@@ -17,11 +17,11 @@
   "UCAV1": {
    "file": "UCAV1.glb",
    "kind": "plane",
-   "tris": 94,
+   "tris": 82,
    "size": {
     "len": 9.05,
-    "wid": 2.91,
-    "hgt": 2.21
+    "wid": 5.99,
+    "hgt": 1.39
    },
    "source": "game",
    "names": [
@@ -32,11 +32,11 @@
   "HLT-TBM": {
    "file": "HLT-TBM.glb",
    "kind": "ground",
-   "tris": 14,
+   "tris": 581,
    "size": {
-    "len": 10.99,
-    "wid": 2.76,
-    "hgt": 2.26
+    "len": 10.96,
+    "wid": 2.67,
+    "hgt": 3.09
    },
    "source": "game",
    "names": [
@@ -46,11 +46,11 @@
   "HLT-TBM-N": {
    "file": "HLT-TBM-N.glb",
    "kind": "ground",
-   "tris": 14,
+   "tris": 581,
    "size": {
-    "len": 10.99,
-    "wid": 2.76,
-    "hgt": 2.26
+    "len": 10.96,
+    "wid": 2.67,
+    "hgt": 3.09
    },
    "source": "game",
    "names": [
