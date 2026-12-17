@@ -1,27 +1,498 @@
 {
  "models": {
-  "CargoJet1": {
-   "file": "CargoJet1.glb",
-   "kind": "plane",
-   "tris": 306,
+  "ARH1": {
+   "file": "ARH1.glb",
+   "kind": "weapon",
+   "tris": 1132,
    "size": {
-    "len": 51.3,
-    "wid": 74.99,
-    "hgt": 13.72
+    "len": 3.71,
+    "wid": 0.47,
+    "hgt": 0.47
    },
    "source": "game",
    "names": [
-    "C-75 Mercator"
+    "NL-98",
+    "ARH1"
+   ]
+  },
+  "ARM2": {
+   "file": "ARM2.glb",
+   "kind": "weapon",
+   "tris": 372,
+   "size": {
+    "len": 2.92,
+    "wid": 0.37,
+    "hgt": 0.37
+   },
+   "source": "game",
+   "names": [
+    "ARAD-45",
+    "ARM2"
+   ]
+  },
+  "AircraftEquipment1": {
+   "file": "AircraftEquipment1.glb",
+   "kind": "building",
+   "tris": 7111,
+   "size": {
+    "len": 4.2,
+    "wid": 2.74,
+    "hgt": 1.63
+   },
+   "source": "game",
+   "names": [
+    "Aircraft_APU",
+    "AircraftEquipment1"
+   ]
+  },
+  "AircraftEquipment2": {
+   "file": "AircraftEquipment2.glb",
+   "kind": "building",
+   "tris": 4217,
+   "size": {
+    "len": 4.73,
+    "wid": 1.51,
+    "hgt": 1.11
+   },
+   "source": "game",
+   "names": [
+    "Aircraft_BombLift",
+    "AircraftEquipment2"
+   ]
+  },
+  "AircraftEquipment3": {
+   "file": "AircraftEquipment3.glb",
+   "kind": "building",
+   "tris": 2824,
+   "size": {
+    "len": 3.27,
+    "wid": 0.91,
+    "hgt": 1.37
+   },
+   "source": "game",
+   "names": [
+    "Aircraft_LALS",
+    "AircraftEquipment3"
+   ]
+  },
+  "AircraftEquipment4": {
+   "file": "AircraftEquipment4.glb",
+   "kind": "building",
+   "tris": 920,
+   "size": {
+    "len": 1.69,
+    "wid": 0.9,
+    "hgt": 2.9
+   },
+   "source": "game",
+   "names": [
+    "Aircraft_Ladder",
+    "AircraftEquipment4"
+   ]
+  },
+  "AircraftEquipment5": {
+   "file": "AircraftEquipment5.glb",
+   "kind": "building",
+   "tris": 4476,
+   "size": {
+    "len": 5.16,
+    "wid": 1.95,
+    "hgt": 0.84
+   },
+   "source": "game",
+   "names": [
+    "Aircraft_BombCart",
+    "AircraftEquipment5"
+   ]
+  },
+  "CargoJet1": {
+   "file": "CargoJet1.glb",
+   "kind": "plane",
+   "tris": 1944,
+   "size": {
+    "len": 51.69,
+    "wid": 75.3,
+    "hgt": 14.08
+   },
+   "source": "game",
+   "names": [
+    "C-75 Mercator",
+    "CargoJet1"
+   ]
+  },
+  "Dam1": {
+   "file": "Dam1.glb",
+   "kind": "building",
+   "tris": 2013,
+   "size": {
+    "len": 510.42,
+    "wid": 1021.45,
+    "hgt": 200.68
+   },
+   "source": "game",
+   "names": [
+    "Baftan Dam",
+    "Dam1"
+   ]
+  },
+  "Emplacement1_MG": {
+   "file": "Emplacement1_MG.glb",
+   "kind": "building",
+   "tris": 3952,
+   "size": {
+    "len": 10.25,
+    "wid": 10.25,
+    "hgt": 3.45
+   },
+   "source": "game",
+   "names": [
+    "12.7mm MG Emplacement",
+    "Emplacement1_MG"
+   ]
+  },
+  "FlareStack1": {
+   "file": "FlareStack1.glb",
+   "kind": "building",
+   "tris": 76,
+   "size": {
+    "len": 12.0,
+    "wid": 12.0,
+    "hgt": 102.0
+   },
+   "source": "game",
+   "names": [
+    "Flare Stack",
+    "FlareStack1"
+   ]
+  },
+  "HLT-E": {
+   "file": "HLT-E.glb",
+   "kind": "ground",
+   "tris": 3982,
+   "size": {
+    "len": 11.56,
+    "wid": 2.92,
+    "hgt": 3.74
+   },
+   "source": "game",
+   "names": [
+    "HLT CEV",
+    "HLT-E"
+   ]
+  },
+  "HLT-TBM": {
+   "file": "HLT-TBM.glb",
+   "kind": "ground",
+   "tris": 3926,
+   "size": {
+    "len": 11.33,
+    "wid": 3.05,
+    "hgt": 3.18
+   },
+   "source": "game",
+   "names": [
+    "HLT TBM Launcher",
+    "HLT-TBM"
+   ]
+  },
+  "HLT-TBM-N": {
+   "file": "HLT-TBM-N.glb",
+   "kind": "ground",
+   "tris": 3926,
+   "size": {
+    "len": 11.33,
+    "wid": 3.05,
+    "hgt": 3.18
+   },
+   "source": "game",
+   "names": [
+    "HLT Nuclear TBM Launcher",
+    "HLT-TBM-N"
+   ]
+  },
+  "Habitat1_part1": {
+   "file": "Habitat1_part1.glb",
+   "kind": "building",
+   "tris": 8712,
+   "size": {
+    "len": 595.47,
+    "wid": 390.98,
+    "hgt": 265.76
+   },
+   "source": "game",
+   "names": [
+    "Borealis Habitat Wall",
+    "Habitat1_part1"
+   ]
+  },
+  "Habitat1_part2": {
+   "file": "Habitat1_part2.glb",
+   "kind": "building",
+   "tris": 8263,
+   "size": {
+    "len": 323.65,
+    "wid": 601.47,
+    "hgt": 265.76
+   },
+   "source": "game",
+   "names": [
+    "Habitat1",
+    "Habitat1_part2"
+   ]
+  },
+  "Habitat1_part3": {
+   "file": "Habitat1_part3.glb",
+   "kind": "building",
+   "tris": 34497,
+   "size": {
+    "len": 616.79,
+    "wid": 658.97,
+    "hgt": 345.05
+   },
+   "source": "game",
+   "names": [
+    "Borealis Habitat Entry",
+    "Habitat1_part3"
+   ]
+  },
+  "HabitatBridge1": {
+   "file": "HabitatBridge1.glb",
+   "kind": "building",
+   "tris": 4685,
+   "size": {
+    "len": 777.52,
+    "wid": 1705.37,
+    "hgt": 294.18
+   },
+   "source": "game",
+   "names": [
+    "HabitatBridge1",
+    "HabitatBridge1 (1)",
+    "HabitatBridge1 (2)",
+    "HabitatBridge1 (3)",
+    "HabitatBridge1 (4)",
+    "HabitatBridge1 (5)",
+    "HabitatBridge1 (6)",
+    "HabitatBridge1 (7)"
+   ]
+  },
+  "HarborCrane": {
+   "file": "HarborCrane.glb",
+   "kind": "building",
+   "tris": 4962,
+   "size": {
+    "len": 148.87,
+    "wid": 24.88,
+    "hgt": 89.88
+   },
+   "source": "game",
+   "names": [
+    "Harbor Crane",
+    "HarborCrane"
+   ]
+  },
+  "Palace1": {
+   "file": "Palace1.glb",
+   "kind": "building",
+   "tris": 2931,
+   "size": {
+    "len": 286.44,
+    "wid": 328.95,
+    "hgt": 167.02
+   },
+   "source": "game",
+   "names": [
+    "Palace",
+    "Palace1"
+   ]
+  },
+  "Platform_large_nomarkings": {
+   "file": "Platform_large_nomarkings.glb",
+   "kind": "building",
+   "tris": 251,
+   "size": {
+    "len": 200.0,
+    "wid": 200.0,
+    "hgt": 50.91
+   },
+   "source": "game",
+   "names": [
+    "Large Platform No Markings",
+    "Platform_large_nomarkings"
+   ]
+  },
+  "Platform_small_nomarkings": {
+   "file": "Platform_small_nomarkings.glb",
+   "kind": "building",
+   "tris": 243,
+   "size": {
+    "len": 50.0,
+    "wid": 50.0,
+    "hgt": 50.91
+   },
+   "source": "game",
+   "names": [
+    "Small Platform No Markings",
+    "Platform_small_nomarkings"
+   ]
+  },
+  "Rocket_MLRS1": {
+   "file": "Rocket_MLRS1.glb",
+   "kind": "weapon",
+   "tris": 806,
+   "size": {
+    "len": 3.88,
+    "wid": 0.35,
+    "hgt": 0.35
+   },
+   "source": "game",
+   "names": [
+    "MLRS rocket",
+    "Rocket_MLRS1"
+   ]
+  },
+  "Shell_127mm_guided": {
+   "file": "Shell_127mm_guided.glb",
+   "kind": "weapon",
+   "tris": 900,
+   "size": {
+    "len": 0.76,
+    "wid": 0.21,
+    "hgt": 0.21
+   },
+   "source": "game",
+   "names": [
+    "127mm Guided Shell",
+    "Shell_127mm_guided"
+   ]
+  },
+  "Shell_155mm_guided": {
+   "file": "Shell_155mm_guided.glb",
+   "kind": "weapon",
+   "tris": 824,
+   "size": {
+    "len": 0.94,
+    "wid": 0.25,
+    "hgt": 0.25
+   },
+   "source": "game",
+   "names": [
+    "155mm Guided Shell",
+    "Shell_155mm_guided"
+   ]
+  },
+  "SolarFarm1": {
+   "file": "SolarFarm1.glb",
+   "kind": "building",
+   "tris": 2299,
+   "size": {
+    "len": 198.23,
+    "wid": 150.07,
+    "hgt": 9.4
+   },
+   "source": "game",
+   "names": [
+    "SolarFarm1"
+   ]
+  },
+  "SolarPanels1": {
+   "file": "SolarPanels1.glb",
+   "kind": "building",
+   "tris": 93,
+   "size": {
+    "len": 82.93,
+    "wid": 100.0,
+    "hgt": 6.2
+   },
+   "source": "game",
+   "names": [
+    "Solar Panels",
+    "SolarPanels1"
+   ]
+  },
+  "Substation1": {
+   "file": "Substation1.glb",
+   "kind": "building",
+   "tris": 6868,
+   "size": {
+    "len": 209.92,
+    "wid": 149.49,
+    "hgt": 22.74
+   },
+   "source": "game",
+   "names": [
+    "Substation",
+    "Substation1"
+   ]
+  },
+  "Tunnel_entry_large": {
+   "file": "Tunnel_entry_large.glb",
+   "kind": "building",
+   "tris": 466,
+   "size": {
+    "len": 3.5,
+    "wid": 56.24,
+    "hgt": 19.01
+   },
+   "source": "game",
+   "names": [
+    "Tunnel entry large",
+    "Tunnel_entry_large"
+   ]
+  },
+  "Tunnel_junction1": {
+   "file": "Tunnel_junction1.glb",
+   "kind": "building",
+   "tris": 2217,
+   "size": {
+    "len": 69.25,
+    "wid": 92.11,
+    "hgt": 16.61
+   },
+   "source": "game",
+   "names": [
+    "Tunnel junction 1",
+    "Tunnel_junction1"
+   ]
+  },
+  "Tunnel_large": {
+   "file": "Tunnel_large.glb",
+   "kind": "building",
+   "tris": 1068,
+   "size": {
+    "len": 52.57,
+    "wid": 45.87,
+    "hgt": 16.6
+   },
+   "source": "game",
+   "names": [
+    "Tunnel large",
+    "Tunnel_large"
+   ]
+  },
+  "Tunnel_small": {
+   "file": "Tunnel_small.glb",
+   "kind": "building",
+   "tris": 1102,
+   "size": {
+    "len": 51.0,
+    "wid": 27.28,
+    "hgt": 11.88
+   },
+   "source": "game",
+   "names": [
+    "Tunnel small",
+    "Tunnel_small"
    ]
   },
   "UCAV1": {
    "file": "UCAV1.glb",
    "kind": "plane",
-   "tris": 82,
+   "tris": 1999,
    "size": {
-    "len": 9.05,
-    "wid": 5.99,
-    "hgt": 1.39
+    "len": 9.09,
+    "wid": 6.09,
+    "hgt": 1.44
    },
    "source": "game",
    "names": [
@@ -29,46 +500,284 @@
     "UCAV1"
    ]
   },
-  "HLT-TBM": {
-   "file": "HLT-TBM.glb",
-   "kind": "ground",
-   "tris": 581,
+  "UFO": {
+   "file": "UFO.glb",
+   "kind": "plane",
+   "tris": 1999,
    "size": {
-    "len": 10.96,
-    "wid": 2.67,
-    "hgt": 3.09
+    "len": 13.83,
+    "wid": 13.67,
+    "hgt": 3.54
    },
    "source": "game",
    "names": [
-    "HLT TBM Launcher"
+    "UFO"
    ]
   },
-  "HLT-TBM-N": {
-   "file": "HLT-TBM-N.glb",
-   "kind": "ground",
-   "tris": 581,
+  "ammoDump": {
+   "file": "ammoDump.glb",
+   "kind": "building",
+   "tris": 5591,
    "size": {
-    "len": 10.96,
-    "wid": 2.67,
-    "hgt": 3.09
+    "len": 12.75,
+    "wid": 11.27,
+    "hgt": 2.75
    },
    "source": "game",
    "names": [
-    "HLT Nuclear TBM Launcher"
+    "Ammo Dump",
+    "ammoDump"
+   ]
+  },
+  "bomb_125_HD": {
+   "file": "bomb_125_HD.glb",
+   "kind": "weapon",
+   "tris": 1444,
+   "size": {
+    "len": 1.71,
+    "wid": 1.26,
+    "hgt": 1.26
+   },
+   "source": "game",
+   "names": [
+    "PAB-125HD",
+    "bomb_125_HD"
+   ]
+  },
+  "bomb_cluster_1": {
+   "file": "bomb_cluster_1.glb",
+   "kind": "weapon",
+   "tris": 1406,
+   "size": {
+    "len": 2.44,
+    "wid": 0.66,
+    "hgt": 0.66
+   },
+   "source": "game",
+   "names": [
+    "CBO-400",
+    "bomb_cluster_1"
+   ]
+  },
+  "bomb_ufo": {
+   "file": "bomb_ufo.glb",
+   "kind": "weapon",
+   "tris": 1922,
+   "size": {
+    "len": 1.06,
+    "wid": 1.06,
+    "hgt": 1.07
+   },
+   "source": "game",
+   "names": [
+    "bomb_ufo"
+   ]
+  },
+  "gabionBunker1": {
+   "file": "gabionBunker1.glb",
+   "kind": "building",
+   "tris": 2099,
+   "size": {
+    "len": 21.66,
+    "wid": 19.66,
+    "hgt": 4.84
+   },
+   "source": "game",
+   "names": [
+    "Infantry Bunker",
+    "gabionBunker1"
+   ]
+  },
+  "hangar_large1": {
+   "file": "hangar_large1.glb",
+   "kind": "building",
+   "tris": 1696,
+   "size": {
+    "len": 81.75,
+    "wid": 128.39,
+    "hgt": 30.5
+   },
+   "source": "game",
+   "names": [
+    "Large Aircraft Hangar",
+    "hangar_large1"
+   ]
+  },
+  "hangar_underground_med": {
+   "file": "hangar_underground_med.glb",
+   "kind": "building",
+   "tris": 495,
+   "size": {
+    "len": 41.5,
+    "wid": 55.39,
+    "hgt": 25.89
+   },
+   "source": "game",
+   "names": [
+    "Medium Underground Hangar",
+    "hangar_underground_med"
+   ]
+  },
+  "hangar_underground_small": {
+   "file": "hangar_underground_small.glb",
+   "kind": "building",
+   "tris": 344,
+   "size": {
+    "len": 26.14,
+    "wid": 27.28,
+    "hgt": 24.28
+   },
+   "source": "game",
+   "names": [
+    "Small Underground Hangar",
+    "hangar_underground_small"
+   ]
+  },
+  "missile_ufo": {
+   "file": "missile_ufo.glb",
+   "kind": "weapon",
+   "tris": 1290,
+   "size": {
+    "len": 1.68,
+    "wid": 0.29,
+    "hgt": 0.29
+   },
+   "source": "game",
+   "names": [
+    "missile_ufo"
+   ]
+  },
+  "orbitalRocket1": {
+   "file": "orbitalRocket1.glb",
+   "kind": "building",
+   "tris": 1421,
+   "size": {
+    "len": 12.69,
+    "wid": 11.6,
+    "hgt": 115.4
+   },
+   "source": "game",
+   "names": [
+    "Orbital Rocket",
+    "orbitalRocket1"
+   ]
+  },
+  "submunition1": {
+   "file": "submunition1.glb",
+   "kind": "weapon",
+   "tris": 214,
+   "size": {
+    "len": 0.59,
+    "wid": 0.25,
+    "hgt": 0.25
+   },
+   "source": "game",
+   "names": [
+    "GS25",
+    "submunition1"
    ]
   }
  },
  "aliases": {
+  "NL-98": "ARH1",
+  "ARH1": "ARH1",
+  "ARAD-45": "ARM2",
+  "ARM2": "ARM2",
+  "Aircraft_APU": "AircraftEquipment1",
+  "AircraftEquipment1": "AircraftEquipment1",
+  "Aircraft_BombLift": "AircraftEquipment2",
+  "AircraftEquipment2": "AircraftEquipment2",
+  "Aircraft_LALS": "AircraftEquipment3",
+  "AircraftEquipment3": "AircraftEquipment3",
+  "Aircraft_Ladder": "AircraftEquipment4",
+  "AircraftEquipment4": "AircraftEquipment4",
+  "Aircraft_BombCart": "AircraftEquipment5",
+  "AircraftEquipment5": "AircraftEquipment5",
   "C-75 Mercator": "CargoJet1",
+  "CargoJet1": "CargoJet1",
+  "Baftan Dam": "Dam1",
+  "Dam1": "Dam1",
+  "12.7mm MG Emplacement": "Emplacement1_MG",
+  "Emplacement1_MG": "Emplacement1_MG",
+  "Flare Stack": "FlareStack1",
+  "FlareStack1": "FlareStack1",
+  "HLT CEV": "HLT-E",
+  "HLT-E": "HLT-E",
+  "HLT TBM Launcher": "HLT-TBM",
+  "HLT-TBM": "HLT-TBM",
+  "HLT Nuclear TBM Launcher": "HLT-TBM-N",
+  "HLT-TBM-N": "HLT-TBM-N",
+  "Borealis Habitat Wall": "Habitat1_part1",
+  "Habitat1_part1": "Habitat1_part1",
+  "Habitat1": "Habitat1_part2",
+  "Habitat1_part2": "Habitat1_part2",
+  "Borealis Habitat Entry": "Habitat1_part3",
+  "Habitat1_part3": "Habitat1_part3",
+  "HabitatBridge1": "HabitatBridge1",
+  "HabitatBridge1 (1)": "HabitatBridge1",
+  "HabitatBridge1 (2)": "HabitatBridge1",
+  "HabitatBridge1 (3)": "HabitatBridge1",
+  "HabitatBridge1 (4)": "HabitatBridge1",
+  "HabitatBridge1 (5)": "HabitatBridge1",
+  "HabitatBridge1 (6)": "HabitatBridge1",
+  "HabitatBridge1 (7)": "HabitatBridge1",
+  "Harbor Crane": "HarborCrane",
+  "HarborCrane": "HarborCrane",
+  "Palace": "Palace1",
+  "Palace1": "Palace1",
+  "Large Platform No Markings": "Platform_large_nomarkings",
+  "Platform_large_nomarkings": "Platform_large_nomarkings",
+  "Small Platform No Markings": "Platform_small_nomarkings",
+  "Platform_small_nomarkings": "Platform_small_nomarkings",
+  "MLRS rocket": "Rocket_MLRS1",
+  "Rocket_MLRS1": "Rocket_MLRS1",
+  "127mm Guided Shell": "Shell_127mm_guided",
+  "Shell_127mm_guided": "Shell_127mm_guided",
+  "155mm Guided Shell": "Shell_155mm_guided",
+  "Shell_155mm_guided": "Shell_155mm_guided",
+  "SolarFarm1": "SolarFarm1",
+  "Solar Panels": "SolarPanels1",
+  "SolarPanels1": "SolarPanels1",
+  "Substation": "Substation1",
+  "Substation1": "Substation1",
+  "Tunnel entry large": "Tunnel_entry_large",
+  "Tunnel_entry_large": "Tunnel_entry_large",
+  "Tunnel junction 1": "Tunnel_junction1",
+  "Tunnel_junction1": "Tunnel_junction1",
+  "Tunnel large": "Tunnel_large",
+  "Tunnel_large": "Tunnel_large",
+  "Tunnel small": "Tunnel_small",
+  "Tunnel_small": "Tunnel_small",
   "Q-4D Hammerhead": "UCAV1",
   "UCAV1": "UCAV1",
-  "HLT TBM Launcher": "HLT-TBM",
-  "HLT Nuclear TBM Launcher": "HLT-TBM-N"
+  "UFO": "UFO",
+  "Ammo Dump": "ammoDump",
+  "ammoDump": "ammoDump",
+  "PAB-125HD": "bomb_125_HD",
+  "bomb_125_HD": "bomb_125_HD",
+  "CBO-400": "bomb_cluster_1",
+  "bomb_cluster_1": "bomb_cluster_1",
+  "bomb_ufo": "bomb_ufo",
+  "Infantry Bunker": "gabionBunker1",
+  "gabionBunker1": "gabionBunker1",
+  "Large Aircraft Hangar": "hangar_large1",
+  "hangar_large1": "hangar_large1",
+  "Medium Underground Hangar": "hangar_underground_med",
+  "hangar_underground_med": "hangar_underground_med",
+  "Small Underground Hangar": "hangar_underground_small",
+  "hangar_underground_small": "hangar_underground_small",
+  "missile_ufo": "missile_ufo",
+  "Orbital Rocket": "orbitalRocket1",
+  "orbitalRocket1": "orbitalRocket1",
+  "GS25": "submunition1",
+  "submunition1": "submunition1"
  },
  "credits": {
   "game": {
-   "title": "Nuclear Option game files",
-   "text": "Models built from the Nuclear Option game files, used with the developers' OK."
+   "title": "Nuclear Option Tacview Assets",
+   "author": "Shockfront Studios",
+   "url": "https://github.com/Shockfront-Studios/Nuclear-Option-Tacview-Assets",
+   "text": "Copyright (c) 2026 Shockfront Studios. All rights reserved."
   }
  }
 }

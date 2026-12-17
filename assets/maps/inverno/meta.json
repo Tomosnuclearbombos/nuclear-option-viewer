@@ -17,11 +17,11 @@
   },
   "overview": {
     "file": "overview.jpg",
-    "width": 4096,
-    "height": 4096
+    "width": 6144,
+    "height": 6144
   },
   "tactical": {
     "file": "tactical.png"
   },
-  "source": "Nuclear Option game data (terrain meshes of build 27462488); pictures drawn from the heights as a stand-in"
+  "source": "Heights: Nuclear Option game data (terrain meshes of build 27462488). Picture: Shockfront Studios' Nuclear Option Tacview Assets 0.35, copyright Shockfront Studios, used with the developers' OK. Tactical picture drawn from the heights as a stand-in"
 }

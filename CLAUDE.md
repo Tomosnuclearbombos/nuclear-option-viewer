@@ -32,6 +32,11 @@ Owner: Tomo (GitHub `Tomosnuclearbombos`). Started 2026-10-14 from a plan he app
 - **Start page credit, Tomo's exact words (2026-10-15):** "Inspired by ACMI Viewer by Aleksi Lassila. Unit models from
   the NOBlackBox Tacview assets by KopterBuzz, forked by Tomo." Not "Tomo's own models". The changelog and the
   #how-to-replay post use the same words.
+- **0.35 models and the Inverno picture (Tomo, 2026-12-17/18):** from the developers' own Tacview pack
+  (github.com/Shockfront-Studios/Nuclear-Option-Tacview-Assets, all rights reserved, under the game's EULA), on Tomo's
+  OK; only for names the older packs lack (tools/build_dev_pack_models.py, assets/models-game). Their notice (EULA 5.2,
+  word for word) is on the start page and a short form is the watermark bottom right of the viewer (Tomo: "Add the
+  notice to the start page yes and a watermark bottom right of the viewer too").
 - **Credit:** acmi-viewer.github.io (author Aleksi Lassila) for the inspiration and idea. Tomo will contact him. That
   repo has **no licence**, so learn from its design but never copy its code. three.js and fflate are MIT and fine to
   use.

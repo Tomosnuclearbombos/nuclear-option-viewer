@@ -150,6 +150,13 @@ a:focus-visible, .key:focus-visible, .key:focus-within { outline: 2px solid var(
   .dropzone { padding: 12px; margin-bottom: 12px; }
 }
 .credit a { color: var(--green); }
+/* the game developers' notice, word for word from their licence (Tomo, 12-18) */
+.credit.notice { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--green-line); font-size: 10px; line-height: 1.4; }
+/* its short form in the viewer: in the gap between the transport bar and whatever opens above it */
+.watermark { position: fixed; right: 14px; bottom: 68px; height: 12px; font: 10px/12px var(--mono); color: #fff; opacity: 0.6; text-shadow: 0 0 3px #000, 0 0 2px #000; white-space: nowrap; pointer-events: none; z-index: 4; zoom: var(--ui); }
+body:has(#transport[hidden]) .watermark { display: none; }
+@media (max-width: 620px) { .watermark { right: 12px; bottom: calc(var(--above) - 12px); font-size: 9px; } }
+@media (max-height: 520px) { .watermark { right: 10px; bottom: 48px; font-size: 9px; } }
 
 /* ---- top: mission info + keys ----------------------------------------------------------------------------- */
 header#top {
