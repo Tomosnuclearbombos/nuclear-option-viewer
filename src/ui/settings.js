@@ -57,13 +57,13 @@ export const FPS = { max: 0, 60: 60, 30: 30 };
 // what each choice does, under its row
 const NOTES = {
   map: {
-    terrain: "The real ground, with the map picture on it.",
-    tactical: "The game's own green map, on the real ground.",
-    empty: "No map, just a grid at sea level, like ACMI Viewer.",
+    terrain: "The real ground with the map picture on it.",
+    tactical: "The game's own green map on the real ground.",
+    empty: "No map. Just a grid at sea level like ACMI Viewer.",
   },
   units: {
-    focus: "Units grow when they're far away, so you can always spot them.",
-    real: "Every unit at its true size, like Tacview.",
+    focus: "Units grow when they're far away so you can always spot them.",
+    real: "Every unit at its true size like Tacview.",
   },
 };
 
