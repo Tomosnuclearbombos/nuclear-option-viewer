@@ -364,11 +364,17 @@ export async function convert(fileBytes, report = () => {}) {
     }
     // ...pulled onto the recorded points
     const pins = [{ time: fl.time, e: [0, 0, 0] }];
-    for (const x of fl.points) { const m = path[Math.min(path.length - 1, Math.round((x.time - fl.time) / step))]; pins.push({ time: x.time, e: [x.u - m.p[0], x.alt - m.p[1], x.v - m.p[2]] }); }
+    // (at 30 points a second only some are used: over 0.03 s the rounding in the recording would read as speed)
+    fl.points.forEach((x, i) => {
+      if (i && i < fl.points.length - 1 && x.time - pins[pins.length - 1].time < 0.3) return;
+      const n = Math.max(0, Math.min(path.length - 1, (x.time - fl.time) / step)), g = path[Math.floor(n)], h = path[Math.min(path.length - 1, Math.floor(n) + 1)], k = n - Math.floor(n);
+      const e = [0, 1, 2].map(j => [x.u, x.alt, x.v][j] - g.p[j] - (h.p[j] - g.p[j]) * k), prev = pins[pins.length - 1];
+      if (x.time - prev.time < 0.15) pins[pins.length - 1] = { time: i ? x.time : fl.time, e }; else pins.push({ time: x.time, e });
+    });
     const life = stop - fl.time;
     for (let n = 0; n < path.length; n += 4) {
       const x = path[n], last = n + 4 >= path.length; let i = 0; while (i + 2 < pins.length && pins[i + 1].time < x.time) i++;
-      const a = pins[i], b = pins[i + 1], k = b.time > a.time ? Math.max(0, Math.min(1, (x.time - a.time) / (b.time - a.time))) : 0, dt = b.time - a.time;
+      const a = pins[i], b = pins[i + 1] || a, k = b.time > a.time ? Math.max(0, Math.min(1, (x.time - a.time) / (b.time - a.time))) : 0, dt = b.time - a.time;
       const at = [0, 1, 2].map(j => x.p[j] + a.e[j] + (b.e[j] - a.e[j]) * k), vel = [0, 1, 2].map(j => x.v[j] + (dt > 0 && k < 1 ? (b.e[j] - a.e[j]) / dt : 0));
       const sp = Math.hypot(...vel) || 1, q = quat(0, Math.asin(Math.max(-1, Math.min(1, vel[1] / sp))) * 180 / Math.PI, Math.atan2(vel[0], vel[2]) * 180 / Math.PI);
       const phase = n === 0 ? 0 : last ? 2 : 1, age = x.time - fl.time, key = best.o.key, unit = best.o.unit;
