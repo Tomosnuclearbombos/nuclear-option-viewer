@@ -47,6 +47,13 @@ Owner: Tomo (GitHub `Tomosnuclearbombos`). Started 2026-10-14 from a plan he app
 - **Repo:** public, with GitHub Pages on (Tomo's OK, 2026-10-15). Live site:
   https://tomosnuclearbombos.github.io/nuclear-option-viewer/
 
+## Replay converter (Tomo, 2026-12-29: "yeah put it up thanks")
+
+- `converter/` turns a recording into a `.replay` for Kelly's Replay Mod, in the browser. Linked from the start page.
+  Owner: the Public builds and releases chat. `convert.js`, `units.js`, `gamedata.js` and `ground-*.js` are copies of its
+  own private converter folder: change them there first, then copy.
+- The orange note says the mod doesn't work on 0.35 yet. Take it off once a 0.35 version of the mod is public.
+
 ## Live mode (Tomo, 2026-10-15)
 
 - **What:** people watch the match being played, from a link in each server's new mission Discord alert ("Watch it
