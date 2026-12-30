@@ -49,26 +49,28 @@ const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n+
 function crc32(b) { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
 
 // ------------------------------------------------------------------ reading the recording
-// the bytes of a .acmi, or a stream of the one file inside a .zip.acmi
-function recordingStream(bytes) {
-  bytes = new Uint8Array(bytes);
-  if (bytes[0] !== 0x50 || bytes[1] !== 0x4b) return new Blob([bytes]).stream();
-  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  let e = bytes.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+// the text of a .acmi, or of the one file inside a .zip.acmi, as a stream: a recording can be close to 1 GB, so it is
+// read from the file piece by piece and never held whole
+async function recordingStream(file) {
+  const view = async (from, to) => new DataView(await file.slice(from, to).arrayBuffer());
+  const head = await view(0, 4);
+  if (file.size < 4 || head.getUint8(0) !== 0x50 || head.getUint8(1) !== 0x4b) return file.stream();
+  const base = Math.max(0, file.size - 66000), tail = await view(base, file.size);
+  let e = tail.byteLength - 22; while (e >= 0 && tail.getUint32(e, true) !== 0x06054b50) e--;
   if (e < 0) throw new Error('This zip has no file list');
-  const cd = dv.getUint32(e + 16, true);
-  if (dv.getUint32(cd, true) !== 0x02014b50) throw new Error('This zip is damaged');
-  const method = dv.getUint16(cd + 10, true), size = dv.getUint32(cd + 20, true), local = dv.getUint32(cd + 42, true);
-  const nameLen = dv.getUint16(local + 26, true), extraLen = dv.getUint16(local + 28, true);
-  const data = bytes.subarray(local + 30 + nameLen + extraLen, local + 30 + nameLen + extraLen + size);
-  if (method === 0) return new Blob([data]).stream();
-  if (method === 8) return new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  const cd = tail.getUint32(e + 16, true), dir = await view(cd, cd + 46);
+  if (dir.byteLength < 46 || dir.getUint32(0, true) !== 0x02014b50) throw new Error('This zip is damaged');
+  const method = dir.getUint16(10, true), size = dir.getUint32(20, true), local = dir.getUint32(42, true);
+  const lh = await view(local, local + 30), from = local + 30 + lh.getUint16(26, true) + lh.getUint16(28, true);
+  const data = file.slice(from, from + size).stream();
+  if (method === 0) return data;
+  if (method === 8) return data.pipeThrough(new DecompressionStream('deflate-raw'));
   throw new Error('This zip uses a compression the converter can\'t open');
 }
 
 // every line of the recording, without holding the whole text
-async function* recordingLines(bytes) {
-  const reader = recordingStream(bytes).pipeThrough(new TextDecoderStream()).getReader();
+async function* recordingLines(file) {
+  const reader = (await recordingStream(file)).pipeThrough(new TextDecoderStream()).getReader();
   let rest = '';
   for (;;) {
     const { value, done } = await reader.read();
@@ -132,27 +134,32 @@ async function readGround(mapPath) {
 }
 
 // ------------------------------------------------------------------ the conversion
-export async function convert(fileBytes, report = () => {}) {
+// file: a File or Blob. Gives back the replay as a Blob.
+export async function convert(file, report = () => {}) {
   let mapId = '', recorded = null, t = 0, title = '';
   const objs = new Map();      // tacview id (hex) -> state
-  const bodies = new Out(1 << 24);   // every event body, back to back
-  let times = new Float64Array(1 << 16), starts = new Uint32Array(1 << 16), count = 0;
+  const PAGE = 1 << 24, pages = [new Out(PAGE + 65536)];   // every event body, in pages of 16 MB
+  let times = new Float64Array(1 << 16), starts = new Uint32Array(1 << 16), sizes = new Uint32Array(1 << 16), pageOf = new Uint16Array(1 << 16), count = 0;
   let unknown = new Set(), withReplayData = false;
   const add = (time, type, write) => {
     if (count === times.length) {
-      const nt = new Float64Array(count * 2); nt.set(times); times = nt;
-      const ns = new Uint32Array(count * 2); ns.set(starts); starts = ns;
+      const twice = a => { const b = new a.constructor(a.length * 2); b.set(a); return b; };
+      times = twice(times); starts = twice(starts); sizes = twice(sizes); pageOf = twice(pageOf);
     }
-    times[count] = time; starts[count] = bodies.n; count++;
-    bodies.u8(type); bodies.f64(time); write(bodies);
+    let page = pages[pages.length - 1]; if (page.n >= PAGE) pages.push(page = new Out(PAGE + 65536));
+    times[count] = time; starts[count] = page.n; pageOf[count] = pages.length - 1;
+    page.u8(type); page.f64(time); write(page); sizes[count] = page.n - starts[count]; count++;
   };
+  // a short piece cut from a line keeps the whole 64 KB it was read with in memory: store one copy of each text instead
+  const texts = new Map(), copy = new TextDecoder(), bytesOf = new TextEncoder();
+  const keep = v => { if (v.length < 13) return v; let x = texts.get(v); if (x === undefined) { if (texts.size > 20000) texts.clear(); x = copy.decode(bytesOf.encode(v)); texts.set(x, x); } return x; };
   let lineNo = 0;
   const flying = new Set();        // aircraft in the world now
   const missiles = [], flares = new Map(), flareList = [], blasts = [], downed = [], kills = new Map();
   const stats = { flares: 0, flaresSkipped: 0, missiles: 0, missilesFromPlanes: 0, blasts: 0, crashes: 0, falls: 0, realWrecks: 0, putAway: 0, guessed: 0, partsOff: 0 };
   const wrecked = new Set();       // planes with recorded break-ups (the //W lines of a recorder with RecordWrecks on)
 
-  for await (let raw of recordingLines(fileBytes)) {
+  for await (let raw of recordingLines(file)) {
     if (++lineNo % 200000 === 0) report({ progress: lineNo });
     if (!raw) continue;
     if (raw[0] === '/') { if (raw.startsWith('//W ')) wreckLine(raw); continue; }
@@ -178,7 +185,7 @@ export async function convert(fileBytes, report = () => {}) {
       const key = p.slice(0, k), v = p.slice(k + 1);
       if (key === 'T') pose(o, v, t);
       else if (key === 'Visible' && v === '0.0' || key === 'Visible' && v === '0') { if (!o.gone) despawn(o, t); }
-      else o.props[key] = v;
+      else o.props[key] = keep(v);
       if (key === 'AGL' && o.samples.length) { const s = o.samples[o.samples.length - 1]; o.floor = s.alt - parseFloat(v); }
       if (key === 'Loadout' || key === 'Brake') withReplayData = true;
     }
@@ -639,7 +646,6 @@ export async function convert(fileBytes, report = () => {}) {
   writeFires(end);
   let last = end; for (let i = 0; i < count; i++) if (times[i] > last) last = times[i];
   const duration = Math.min(MAX_DURATION, last);
-  const ends = new Uint32Array(count); for (let i = 0; i < count; i++) ends[i] = i + 1 < count ? starts[i + 1] : bodies.n;
   const order = new Uint32Array(count); for (let i = 0; i < count; i++) order[i] = i;
   order.sort((a, b) => times[a] - times[b] || a - b);
 
@@ -655,11 +661,13 @@ export async function convert(fileBytes, report = () => {}) {
   const c = new Out(); c.u8(FORMAT); c.u8(1); c.str(mapPath); c.i64(ticks); c.u16(0); c.str(meta);
   h.u32(crc32(c.done()));
 
-  const out = new Out(bodies.n + count * 8 + 4096); out.bytes(h.done());
+  const parts = []; let out = new Out(PAGE + 65536); out.bytes(h.done());
   for (let k = 0; k < count; k++) {
-    const i = order[k], body = bodies.buf.subarray(starts[i], ends[i]);
+    const i = order[k], body = pages[pageOf[i]].buf.subarray(starts[i], starts[i] + sizes[i]);
     out.i32(body.length); out.u32(crc32(body)); out.bytes(body);
+    if (out.n >= PAGE) { parts.push(new Blob([out.buf.subarray(0, out.n)])); out.n = 0; if (parts.length % 8 === 0) await new Promise(r => setTimeout(r)); }
   }
+  parts.push(new Blob([out.buf.subarray(0, out.n)]));
   report({ events: count, units: [...objs.values()].filter(o => o.spawned).length, unknown: [...unknown], duration, map: mapPath, withReplayData, ...stats });
-  return out.done();
+  return new Blob(parts, { type: 'application/octet-stream' });
 }

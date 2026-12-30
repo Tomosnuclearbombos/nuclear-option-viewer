@@ -55,12 +55,12 @@
       status.textContent = `Converting ${file.name} ...`;
       try {
         let info = null;
-        const out = await convert(await file.arrayBuffer(), i => {
+        const out = await convert(file, i => {
           if (i.progress) status.textContent = `Converting ${file.name} ... ${i.progress.toLocaleString()} lines read`; else info = i;
         });
-        url = URL.createObjectURL(new Blob([out], { type: "application/octet-stream" }));
+        url = URL.createObjectURL(out);
         save.href = url; save.download = file.name.replace(/(\.zip)?\.acmi$|\.zip$/i, "") + ".replay"; save.hidden = false;
-        status.textContent = `Done: ${Math.round(info.duration / 60)} minutes, ${info.units.toLocaleString()} units, ${out.length < 1e6 ? "under 1" : Math.round(out.length / 1e6)} MB.` +
+        status.textContent = `Done: ${Math.round(info.duration / 60)} minutes, ${info.units.toLocaleString()} units, ${out.size < 1e6 ? "under 1" : Math.round(out.size / 1e6)} MB.` +
           (info.withReplayData ? "" : "\nThis recording only has positions, so planes will look stiffer.") +
           (info.unknown.length ? "\nLeft out, not known to the converter: " + info.unknown.join(", ") : "");
       } catch (err) { status.textContent = "This file could not be converted: " + err.message; }
